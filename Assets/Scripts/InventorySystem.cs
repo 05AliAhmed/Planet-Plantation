@@ -76,11 +76,17 @@ public class InventorySystem : MonoBehaviour
         return database != null && database.objsData.Exists(o => o.ID == id);
     }
 
+    // [NEW] the catalogue entry for this ID (name, price, prefab...), or null if unknown.
+    public ObjectData GetData(int id)
+    {
+        if (database == null) return null;
+        return database.objsData.Find(o => o.ID == id);
+    }
+
     // Tree name from the database, for messages like "Need more Oak trees".
     public string GetName(int id)
     {
-        if (database == null) return "ID " + id;
-        ObjectData data = database.objsData.Find(o => o.ID == id);
+        ObjectData data = GetData(id);
         return data != null ? data.Name : "ID " + id;
     }
 }

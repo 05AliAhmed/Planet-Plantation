@@ -27,7 +27,7 @@ public class NatureManager : MonoBehaviour
     {
         Instance = this;
         
-        StartCoroutine(RandomTreeEventLoop());
+        
     }
 
     private void Start()
@@ -38,6 +38,8 @@ public class NatureManager : MonoBehaviour
 
         Debug.Log("PlacementSys: " + placementSys);
         Debug.Log("PlantsGrid: " + plantsGrid);
+
+        StartCoroutine(RandomTreeEventLoop());
 
     }
 
@@ -65,15 +67,27 @@ public class NatureManager : MonoBehaviour
         // UpdateIndexes();
     }
 
-    IEnumerator RandomTreeEventLoop() // waittime for event loops
+    IEnumerator RandomTreeEventLoop()
     {
         while (true)
         {
-            float waitTime = Random.Range(29f, 30f);
-            yield return new WaitForSeconds(waitTime);
-            // Debug.Log(waitTime);
-            Debug.Log(GetRandomPoint());
-            if (!GameState.IsPaused) TriggerEventOnClosestTrees();
+            float interval = UpgradeManager.Instance != null ? UpgradeManager.Instance.EventInterval : 60f;
+            yield return new WaitForSeconds(interval);
+            TriggerEventOnClosestTrees();
+        }
+    }
+
+    // Called by Ultimate Destruction
+    public void DestroyAllTrees()
+    {
+        foreach (var tree in trees.ToList())      // copy: trees leave the list as they are destroyed
+        {
+            if (tree == null) continue;
+            Vector3Int cell = grid.WorldToCell(tree.transform.position);
+            int index = plantsGrid.GetRepresnetationIndex(cell);
+            if (index == -1) continue;            // not on the grid (e.g. a preview), leave it
+            plantsGrid.RemoveObjectAt(cell);
+            objectPlacer.RemoveObjectAt(index);
         }
     }
 

@@ -228,7 +228,8 @@ public class PeopleAI : MonoBehaviour, IPeopleState
     private IEnumerator RestingRoutine()
     {
         roamsDone = 0;
-        yield return new WaitForSeconds(cfg.restTime);
+        float rest = UpgradeManager.Instance != null ? UpgradeManager.Instance.RestTime : cfg.restTime;
+        yield return new WaitForSeconds(rest);
         Roaming();
     }
 

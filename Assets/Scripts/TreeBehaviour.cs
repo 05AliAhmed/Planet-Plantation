@@ -62,8 +62,9 @@ public class TreeBehaviour : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(timeS); // wait 3 seconds
-            MoneyManager.Instance.AddMoney(amnt);
+            yield return new WaitForSeconds(timeS);
+            float mult = UpgradeManager.Instance != null ? UpgradeManager.Instance.IncomeMultiplier : 1f;
+            MoneyManager.Instance.AddMoney(amnt * mult);
         }
     }
     void IncrementMoney()

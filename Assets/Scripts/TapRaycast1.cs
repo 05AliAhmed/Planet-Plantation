@@ -41,10 +41,10 @@ public class TapRaycast1 : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit))
         {
-            if (hit.collider.CompareTag("Meadow")) SceneManager.LoadScene(2);
-            if (hit.collider.CompareTag("Urban")) SceneManager.LoadScene(3);
-            if (hit.collider.CompareTag("Jungle")) SceneManager.LoadScene(4);
-            if (hit.collider.CompareTag("Stoneage")) SceneManager.LoadScene(5);
+            if (hit.collider.CompareTag("Meadow")) TryLoad(2);
+            if (hit.collider.CompareTag("Urban")) TryLoad(3);
+            if (hit.collider.CompareTag("Jungle")) TryLoad(4);
+            if (hit.collider.CompareTag("Stoneage")) TryLoad(5);
         }
     }
 
@@ -69,8 +69,17 @@ public class TapRaycast1 : MonoBehaviour
             else                                          areaName.text = "";
         } 
         else areaName.text = "";
-    }  
+    }
 
+    void TryLoad(int sceneIndex)
+    {
+        if (!PlayerData.IsLevelUnlocked(sceneIndex))
+        {
+            Debug.Log("Level is locked");
+            return;
+        }
+        SceneManager.LoadScene(sceneIndex);
+    }
 
 
 }
