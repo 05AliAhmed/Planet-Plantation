@@ -8,6 +8,7 @@ public class PanelController : MonoBehaviour
     [SerializeField] private GameObject panel;
     [SerializeField] private GameObject[] closeWhenOpening;   // other panels to hide when this one opens
     [SerializeField] private bool pauseGameWhileOpen = true;  // pauses nature events and tree income
+    [SerializeField] private PlacementSys placementSys;
 
     private void Start()
     {
@@ -33,6 +34,7 @@ public class PanelController : MonoBehaviour
     {
         panel.SetActive(false);
         if (pauseGameWhileOpen) GameState.PanelOpen = false;
+        placementSys.StopPlacement();
     }
 
     public void Toggle()

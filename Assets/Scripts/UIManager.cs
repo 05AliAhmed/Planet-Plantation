@@ -4,6 +4,7 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] public GameObject scrollMenu;
     [SerializeField] public PlacementSys placementSys;
+    
     // [SerializeField] private GameObject gridVisualization;
 
     private void Start()

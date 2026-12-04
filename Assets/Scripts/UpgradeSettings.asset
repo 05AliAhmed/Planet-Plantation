@@ -18,13 +18,13 @@ MonoBehaviour:
   eventBasePrice: 500
   incomeStepPercent: 5
   maxIncomePercent: 50
-  incomeBasePrice: 500
+  incomeBasePrice: 100
   baseRestTime: 60
   restTimeStep: 5
   maxRestTime: 120
-  restBasePrice: 500
+  restBasePrice: 250
   priceIncreasePercent: 100
-  destructionPrice: 1000000
+  destructionPrice: 1000
   moneyAfterDestruction: 0
   destructionMessage: What have you done, You Monster !!
   destructionMessageSeconds: 3

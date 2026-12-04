@@ -14,6 +14,7 @@ public class Shop : MonoBehaviour
     [SerializeField] private GameObject[] closeWhenOpening;      // optional, e.g. the tree "Scroll menu"
     [SerializeField] private TMP_Text messageText;               // optional on-screen message
     [SerializeField] private float messageSeconds = 2f;
+    [SerializeField] private PlacementSys placementSys;
 
     public event Action<string> OnMessage;
     public event Action<int> OnLevelUnlocked;                    // scene index that was just bought
@@ -51,6 +52,7 @@ public class Shop : MonoBehaviour
     {
         shopPanel.SetActive(false);
         GameState.PanelOpen = false;
+        placementSys.StopPlacement();
     }
 
     // ---------- buying ----------
