@@ -75,6 +75,7 @@ public class PlacementSys : MonoBehaviour
     {
         if(inputManager.IsPointerOverUI()) return; // if true return
         Vector3 touchPos = inputManager.PosOnGrid();
+        if (!inputManager.IsOverPlacementArea) return;   // tap missed the patches: do nothing
         Vector3Int cellPos = grid.WorldToCell(touchPos);
 
         buildingState.OnAction(cellPos);

@@ -11,6 +11,7 @@ public class InputManager : MonoBehaviour
     [SerializeField] private Transform ground;
     public LayerMask placementLayerMask;
     public Camera scnCam;
+    public bool IsOverPlacementArea { get; private set; }   // true only if the last ray hit a placement collider
     private Vector3 lastPos;
     // private float moveX;
     private Vector2 strtPos;
@@ -94,15 +95,16 @@ public class InputManager : MonoBehaviour
 
     public Vector3 PosOnGrid()
     {
+        IsOverPlacementArea = false;
         if (Input.touchCount > 0)
         {
             Vector3 touchPosition = Input.GetTouch(0).position;
-            // touchPosition.z = scnCam.nearClipPlane;
             Ray ray = scnCam.ScreenPointToRay(touchPosition);
             RaycastHit hit;
             if (Physics.Raycast(ray, out hit, 100, placementLayerMask))
             {
                 lastPos = hit.point;
+                IsOverPlacementArea = true;
             }
         }
         return lastPos;
