@@ -72,6 +72,18 @@ public class GridData
         return abd;
     }
 
+    // Every placed object once: its ID and the cell it was placed on
+    public List<(int id, Vector3Int origin)> GetAllPlaced()
+    {
+        var result = new List<(int id, Vector3Int origin)>();
+        var seen = new HashSet<PlacementData>();
+        foreach (PlacementData data in placedObjects.Values)
+        {
+            if (seen.Add(data)) result.Add((data.ID, data.occupiedPos[0]));
+        }
+        return result;
+    }
+
 
 
 }

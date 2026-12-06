@@ -6517,6 +6517,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 575371363}
   m_CullTransparentMesh: 1
+--- !u!1 &578630030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 578630032}
+  - component: {fileID: 578630031}
+  m_Layer: 5
+  m_Name: LevelSaveLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &578630031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578630030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4584e6233e61c6040bcf98cdbd1892ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelSaveLoader
+  grid: {fileID: 1621709630}
+  placementSys: {fileID: 1985217040}
+  objectPlacer: {fileID: 1782767621}
+--- !u!224 &578630032
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 578630030}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 540, y: 1170}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &580455036
 GameObject:
   m_ObjectHideFlags: 0
@@ -6750,11 +6801,11 @@ RectTransform:
   - {fileID: 165183527}
   m_Father: {fileID: 1054080142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000030249881}
-  m_SizeDelta: {x: 0, y: 1450}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: 17}
+  m_SizeDelta: {x: 0, y: 17}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &598469437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8986,6 +9037,7 @@ GameObject:
   - component: {fileID: 787178617}
   - component: {fileID: 787178616}
   - component: {fileID: 787178619}
+  - component: {fileID: 787178620}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -9035,8 +9087,8 @@ Camera:
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 42
-  orthographic: 0
-  orthographic size: 2.57
+  orthographic: 1
+  orthographic size: 20
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -9111,6 +9163,26 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &787178620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787178615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f97abb5ffa251244c8e4fb43ad222237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraZoom
+  cam: {fileID: 0}
+  inputManager: {fileID: 296612476}
+  minSize: 10
+  maxSize: 29
+  scrollSpeed: 2
+  keyZoomSpeed: 15
+  pinchSpeed: 25
+  smoothTime: 0.1
 --- !u!1 &795685167
 GameObject:
   m_ObjectHideFlags: 0
@@ -19188,7 +19260,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1011117414}
   m_HandleRect: {fileID: 1011117413}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 0.9882759
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -25261,6 +25333,7 @@ SceneRoots:
   - {fileID: 787178618}
   - {fileID: 1180226936}
   - {fileID: 1758130686}
+  - {fileID: 578630032}
   - {fileID: 1359551840}
   - {fileID: 231554520}
   - {fileID: 2142047234}

@@ -82,6 +82,7 @@ public class Shop : MonoBehaviour
         }
 
         Message("Bought " + data.Name);
+        SaveSystem.RequestSave();
         return true;
     }
 
@@ -101,6 +102,7 @@ public class Shop : MonoBehaviour
 
         PlayerData.UnlockLevel(sceneIndex);
         OnLevelUnlocked?.Invoke(sceneIndex);
+        SaveSystem.RequestSave();
         Message("Level unlocked!");
         return true;
     }

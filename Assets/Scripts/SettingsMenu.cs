@@ -50,8 +50,11 @@ public class SettingsMenu : MonoBehaviour
     // Hook this to the Level Menu button's OnClick.
     public void GoToLevelMenu()
     {
+        SaveSystem.Save();                 // new
         GameState.PanelOpen = false;
         GameState.Placing = false;
         SceneManager.LoadScene(levelMenuSceneIndex);
     }
+
+
 }

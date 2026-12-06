@@ -147,6 +147,7 @@ public class UpgradeManager : MonoBehaviour
         }
 
         OnUpgradesChanged?.Invoke();
+        SaveSystem.RequestSave();
         ShowMessage("Upgrade bought!");
         return true;
     }
@@ -162,6 +163,8 @@ public class UpgradeManager : MonoBehaviour
 
         if (NatureManager.Instance != null) NatureManager.Instance.DestroyAllTrees();
         PlayerData.ResetProgress(settings.moneyAfterDestruction);
+        SaveSystem.ClearAllLevelTrees();
+        SaveSystem.RequestSave();
 
         // refreshes the money text and the shop buttons (adds nothing)
         if (MoneyManager.Instance != null) MoneyManager.Instance.AddMoney(0f, true);
