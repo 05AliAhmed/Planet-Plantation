@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 373e3bebec0526b459abe2a2faf5d44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeBehaviour
+  waitTime: 10
+  treeId: 4
+  personEventDuration: 4
 --- !u!1001 &2384334463426918716
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.ShaderGraph;
 using UnityEngine;
 
 public class PlacementSys : MonoBehaviour

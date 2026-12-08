@@ -137,3 +137,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 373e3bebec0526b459abe2a2faf5d44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreeBehaviour
+  waitTime: 10
+  treeId: 5
+  personEventDuration: 4

@@ -95,6 +95,7 @@ public class ShopTreeButton : MonoBehaviour
     [SerializeField] private int treeId;                          // tree ID from ObjDatabaseSO
     [SerializeField] private TMP_Text ownedText;                  // the owned-count number
     [SerializeField] private TMP_Text priceText;                  // optional: filled with "$ price" from the database
+    [SerializeField] private TMP_Text incomeText;
 
     [Header("Shop button (Buys Tree ON)")]
     [SerializeField] private bool buysTree = true;                // [NEW] OFF = display-only
@@ -159,8 +160,11 @@ public class ShopTreeButton : MonoBehaviour
         if (ownedText != null) ownedText.text = inventory.TotalCount(treeId).ToString();
 
         ObjectData data = inventory.GetData(treeId);
-        if (data != null && priceText != null) priceText.text = "$ " + data.Price;
-
+        if (data != null && priceText != null && incomeText != null)
+        {
+            priceText.text = "$ " + data.Price;
+            incomeText.text = "$" + data.Income + "/ø";
+        }
         if (buysTree)
         {
             MoneyManager money = MoneyManager.Instance;

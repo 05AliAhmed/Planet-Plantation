@@ -7,20 +7,23 @@ public class TreeBehaviour : MonoBehaviour
 {
     // [SerializeField] TMP_Text moneyTxt;
     [SerializeField] private float waitTime = 10f;
+    [SerializeField] private int treeId = -1;   // must match this tree's ID in ObjDatabaseSO
     private ObjectPlacer objectPlacer;
     private RemovingState removingState;
     private InputManager inputManager;
-    // RemovingState removingState;
-    private float acaciaM = 5;
-    private float bambooM = 5;
-    private float birchM = 5;
-    private float willowM = 5;
-    private float oakM = 3;
-    private float palmM = 2;
-    private float pineM = 7;
-    private float bushM = 5;
-    private float jungleM = 5;
-    private float poplarM = 5;
+
+    //private ObjectData data;
+    //// RemovingState removingState;
+    //private float acaciaM = 5;
+    //private float bambooM = 5;
+    //private float birchM = 5;
+    //private float willowM = 5;
+    //private float oakM = 3;
+    //private float palmM = 2;
+    //private float pineM = 7;
+    //private float bushM = 5;
+    //private float jungleM = 5;
+    //private float poplarM = 5;
 
     private float money;
     int index;
@@ -53,63 +56,70 @@ public class TreeBehaviour : MonoBehaviour
     {
         NatureManager.Instance.AddTree(this);
         objectPlacer = GameObject.Find("ObjectPLacer").GetComponent<ObjectPlacer>();
-        // removingState = GameObject.Find("RemovingState").GetComponent<RemovingState>();
         inputManager = GameObject.Find("InputManager").GetComponent<InputManager>();
-        IncrementMoney();
+        if (InventorySystem.Instance != null && InventorySystem.Instance.GetData(treeId) == null)
+            Debug.LogWarning("TreeBehaviour: tree ID " + treeId + " is not in the database. Set Tree Id on this prefab.", this);
+
+        StartCoroutine(AddMoneyOverTime());      // replaces IncrementMoney()
     }
 
-    IEnumerator AddMoneyOverTime(float amnt)
+    IEnumerator AddMoneyOverTime()
     {
         while (true)
         {
             yield return new WaitForSeconds(timeS);
+
+            InventorySystem inventory = InventorySystem.Instance;
+            ObjectData data = inventory != null ? inventory.GetData(treeId) : null;
+            if (data == null) continue;          // unknown ID: earns nothing
+
             float mult = UpgradeManager.Instance != null ? UpgradeManager.Instance.IncomeMultiplier : 1f;
-            MoneyManager.Instance.AddMoney(amnt * mult);
+            MoneyManager.Instance.AddMoney(data.Income * mult);
         }
     }
-    void IncrementMoney()
-    {
-        if (CompareTag("Acacia"))
-        {
-            StartCoroutine(AddMoneyOverTime(acaciaM));
-        }
-        if (CompareTag("Bamboo"))
-        {
-            StartCoroutine(AddMoneyOverTime(bambooM));
-        }
-        if (CompareTag("Oak"))
-        {
-            StartCoroutine(AddMoneyOverTime(oakM));
-        }
-        if (CompareTag("Willow"))
-        {
-            StartCoroutine(AddMoneyOverTime(willowM));
-        }
-        if (CompareTag("Poplar"))
-        {
-            StartCoroutine(AddMoneyOverTime(poplarM));
-        }
-        if (CompareTag("Bushtree"))
-        {
-            StartCoroutine(AddMoneyOverTime(bushM));
-        }
-        if (CompareTag("Jungletree"))
-        {
-            StartCoroutine(AddMoneyOverTime(jungleM));
-        }
-        if (CompareTag("Pine"))
-        {
-            StartCoroutine(AddMoneyOverTime(pineM));
-        }
-        if (CompareTag("Birch"))
-        {
-            StartCoroutine(AddMoneyOverTime(birchM));
-        }
-        if (CompareTag("Palm"))
-        {
-            StartCoroutine(AddMoneyOverTime(palmM));
-        }
-    }
+    //void IncrementMoney()
+    //{
+    //    if (CompareTag("Acacia"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(acaciaM)); //(Tree Ids will be here)
+    //    }
+    //    if (CompareTag("Bamboo"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(bambooM));
+    //    }
+    //    if (CompareTag("Oak"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(oakM));
+    //    }
+    //    if (CompareTag("Willow"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(willowM));
+    //    }
+    //    if (CompareTag("Poplar"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(poplarM));
+    //    }
+    //    if (CompareTag("Bushtree"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(bushM));
+    //    }
+    //    if (CompareTag("Jungletree"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(jungleM));
+    //    }
+    //    if (CompareTag("Pine"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(pineM));
+    //    }
+    //    if (CompareTag("Birch"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(birchM));
+    //    }
+    //    if (CompareTag("Palm"))
+    //    {
+    //        StartCoroutine(AddMoneyOverTime(palmM));
+    //    }
+    //}
     private void OnDestroy()
     {
         if (NatureManager.Instance != null)
