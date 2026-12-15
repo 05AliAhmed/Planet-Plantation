@@ -12349,7 +12349,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -8.5, y: -0.0007324219}
+  m_AnchoredPosition: {x: -8.5, y: -0.0005493164}
   m_SizeDelta: {x: -17, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &598469437
@@ -25584,11 +25584,11 @@ MonoBehaviour:
   layers:
   - name: Trees
     prefabs:
-    - {fileID: 46669626657837186, guid: 7d35c54a2e674fe4f90945f0883fc962, type: 3}
-    - {fileID: 8269171050655061217, guid: aa66a15bacf0e614da09a0bb7a2ff3cf, type: 3}
-    - {fileID: 1978244393364913575, guid: 1d65e137d7c941440a274831c9746405, type: 3}
-    - {fileID: 2897049132115915690, guid: 2cd04c9a89b65044abf533e27a48e72b, type: 3}
-    - {fileID: 2897049132115915690, guid: 2cd04c9a89b65044abf533e27a48e72b, type: 3}
+    - {fileID: 5497214126458685701, guid: 4f5ba339bc2f56f49abef66f10604518, type: 3}
+    - {fileID: 2745000080430533409, guid: 9c5739b1ba55ea544a37533bcac03d00, type: 3}
+    - {fileID: 6951436721074928901, guid: fb96bace08662694ea0a308cf33e67d7, type: 3}
+    - {fileID: 2424319316754161725, guid: 0438f5c943cc21f4b9496581b2b490e8, type: 3}
+    - {fileID: 4286744634778570800, guid: 62fd395d77ef40a498629b37965a1376, type: 3}
     density: 3
     maxObjects: 2000
     minSpacing: 3
@@ -26735,8 +26735,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1011117414}
   m_HandleRect: {fileID: 1011117413}
   m_Direction: 2
-  m_Value: 1.0000006
-  m_Size: 0.55976516
+  m_Value: 1.0000005
+  m_Size: 0.55976325
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
