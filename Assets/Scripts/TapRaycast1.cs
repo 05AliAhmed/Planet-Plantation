@@ -6,6 +6,7 @@ public class TapRaycast1 : MonoBehaviour
 {
     private Vector2 startPos;
     private float tapThreshold = 10f; // pixels 
+    private LandHighlight highlighted;
     public TMP_Text areaName;
 
 
@@ -48,27 +49,58 @@ public class TapRaycast1 : MonoBehaviour
         }
     }
 
-    void AreaNameRay() // Displaying area name
+    //void AreaNameRay() // Displaying area name
+    //{
+    //    Ray areaCheck = Camera.main.ScreenPointToRay(new Vector3(rayCastCorX, rayCastCorY, 0));
+    //    RaycastHit hit;
+
+    //        // Draw the ray in Scene view
+    //    Debug.DrawRay(
+    //        areaCheck.origin,              // starting point of ray
+    //        areaCheck.direction * rayLenght,    // direction and length of ray
+    //        Color.red                      // color of ray
+    //    );
+
+    //    if(Physics.Raycast(areaCheck, out hit))
+    //    {
+    //        if (hit.collider.CompareTag("Meadow")) areaName.text = "Meadow";
+    //        else if (hit.collider.CompareTag("Urban")) areaName.text = "Urban";
+    //        else if (hit.collider.CompareTag("Jungle")) areaName.text = "Jungle";
+    //        else if (hit.collider.CompareTag("Stoneage")) areaName.text = "Stone Age Village";
+    //        else                                          areaName.text = "";
+    //    } 
+    //    else areaName.text = "";
+    //}
+
+    void AreaNameRay() // Displaying area name and highlighting the land under the ray
     {
         Ray areaCheck = Camera.main.ScreenPointToRay(new Vector3(rayCastCorX, rayCastCorY, 0));
         RaycastHit hit;
 
-            // Draw the ray in Scene view
-        Debug.DrawRay(
-            areaCheck.origin,              // starting point of ray
-            areaCheck.direction * rayLenght,    // direction and length of ray
-            Color.red                      // color of ray
-        );
+        Debug.DrawRay(areaCheck.origin, areaCheck.direction * rayLenght, Color.red);
 
-        if(Physics.Raycast(areaCheck, out hit))
+        LandHighlight land = null;
+        if (Physics.Raycast(areaCheck, out hit))
         {
             if (hit.collider.CompareTag("Meadow")) areaName.text = "Meadow";
             else if (hit.collider.CompareTag("Urban")) areaName.text = "Urban";
             else if (hit.collider.CompareTag("Jungle")) areaName.text = "Jungle";
             else if (hit.collider.CompareTag("Stoneage")) areaName.text = "Stone Age Village";
-            else                                          areaName.text = "";
-        } 
+            else areaName.text = "";
+
+            land = hit.collider.GetComponentInParent<LandHighlight>();
+        }
         else areaName.text = "";
+
+        SetHighlighted(land);
+    }
+
+    void SetHighlighted(LandHighlight land)
+    {
+        if (land == highlighted) return;
+        if (highlighted != null) highlighted.SetHighlighted(false);
+        highlighted = land;
+        if (highlighted != null) highlighted.SetHighlighted(true);
     }
 
     void TryLoad(int sceneIndex)

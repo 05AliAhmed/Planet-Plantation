@@ -20,6 +20,7 @@ public class SaveData
     public int eventIntervalLevel;
     public int incomeLevel;
     public int restLevel;
+    public int tutorialStage;
     public List<SaveLevel> levels = new List<SaveLevel>();
 }
 
@@ -78,6 +79,7 @@ public static class SaveSystem
         PlayerData.EventIntervalLevel = data.eventIntervalLevel;
         PlayerData.IncomeLevel = data.incomeLevel;
         PlayerData.RestLevel = data.restLevel;
+        PlayerData.TutorialStage = data.tutorialStage;
 
         foreach (SaveLevel level in data.levels)
             levelTrees[level.scene] = level.trees;
@@ -149,6 +151,7 @@ public static class SaveSystem
         data.eventIntervalLevel = PlayerData.EventIntervalLevel;
         data.incomeLevel = PlayerData.IncomeLevel;
         data.restLevel = PlayerData.RestLevel;
+        data.tutorialStage = PlayerData.TutorialStage;
 
         foreach (KeyValuePair<string, List<SaveTree>> kv in levelTrees)
             data.levels.Add(new SaveLevel { scene = kv.Key, trees = kv.Value });

@@ -43,7 +43,7 @@ public class CameraZoom : MonoBehaviour
     {
         if (!cam.orthographic) return;
 
-        if (GameState.PanelOpen)
+        if (GameState.PanelOpen || GameState.TutorialBlocking)
         {
             pinching = false;       // no zooming while a panel is open
         }

@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using JetBrains.Annotations;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class NatureManager : MonoBehaviour
@@ -12,6 +10,9 @@ public class NatureManager : MonoBehaviour
     [SerializeField] private Transform planeD;
     [SerializeField] private Grid grid;
     [SerializeField] private ObjectPlacer objectPlacer;
+
+    public float TimeUntilNextEvent { get; private set; }   // for the on-screen timer
+    public bool EventInProgress { get; private set; }
     private GridData plantsGrid; // needs reference in runtime, but how?? is the thing. Can attach it to empty gameobj in outliner and ref it... NOT WORKING 
     //[SerializeField] private ObjectPlacer objectPlacer;  
     [SerializeField] private PreviewSys preview;
@@ -25,9 +26,7 @@ public class NatureManager : MonoBehaviour
     public List<TreeBehaviour> closestTrees;
     private void Awake()
     {
-        Instance = this;
-        
-        
+        Instance = this; 
     }
 
     private void Start()
@@ -42,19 +41,6 @@ public class NatureManager : MonoBehaviour
         StartCoroutine(RandomTreeEventLoop());
 
     }
-
-    //public void SetRemovingState()
-    //{
-    //    // buildingState = new RemovingState(grid,
-    //    //                                 preview,
-    //    //                                 plantsData,
-    //    //                                 objectPlacer);
-    //    //removingState = new RemovingState(grid,
-    //    //                                        preview,
-    //    //                                        plantsData,
-    //    //                                        objectPlacer);
-    //    // buildingState = new RemovingState()
-    //}
     public void AddTree(TreeBehaviour tree)
     {
         trees.Add(tree);
@@ -71,9 +57,26 @@ public class NatureManager : MonoBehaviour
     {
         while (true)
         {
+            // 1. countdown (frozen while a panel is open or the player is placing)
             float interval = UpgradeManager.Instance != null ? UpgradeManager.Instance.EventInterval : 60f;
-            yield return new WaitForSeconds(interval);
+            TimeUntilNextEvent = interval;
+            while (TimeUntilNextEvent > 0f)
+            {
+                if (!GameState.IsPaused && !GameState.TutorialHoldsEvents) TimeUntilNextEvent -= Time.deltaTime;
+                yield return null;
+            }
+            TimeUntilNextEvent = 0f;
+
+            // 2. the event
             TriggerEventOnClosestTrees();
+
+            // 3. let it play out. The countdown restarts only after this.
+            if (closestTrees != null && closestTrees.Count > 0)
+            {
+                EventInProgress = true;
+                yield return new WaitForSeconds(waitTime);
+                EventInProgress = false;
+            }
         }
     }
 
