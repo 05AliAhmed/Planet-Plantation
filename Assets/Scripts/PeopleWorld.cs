@@ -13,6 +13,9 @@ public class PeopleWorld : MonoBehaviour
     [SerializeField] private PlacementSys placementSys;  // gives us the tree GridData
     [SerializeField] private PeopleSettingSO settings;
     [SerializeField] private ObjectPlacer objectPlacer;
+
+    [Tooltip("Optional: a Plane whose footprint is the area people can spawn and walk in. Empty = the whole ground.")]
+    [SerializeField] private Transform walkArea;
     public ObjectPlacer ObjectPlacer => objectPlacer;
     public PeopleSettingSO Settings => settings;
 
@@ -51,10 +54,45 @@ public class PeopleWorld : MonoBehaviour
 
     public void RecalculateBounds()
     {
-        Bounds b = ground.bounds;
-        MinCell = WorldToCell(b.min);
-        MaxCell = WorldToCell(new Vector3(b.max.x - 0.001f, b.center.y, b.max.z - 0.001f));
-        groundTopY = b.max.y;
+        Bounds g = ground.bounds;
+        groundTopY = g.max.y;
+
+        Vector3 min = g.min;
+        Vector3 max = g.max;
+
+        if (walkArea != null)
+        {
+            Bounds a = WorldBoundsOf(walkArea);
+            // never outside the ground itself
+            min = new Vector3(Mathf.Max(min.x, a.min.x), min.y, Mathf.Max(min.z, a.min.z));
+            max = new Vector3(Mathf.Min(max.x, a.max.x), max.y, Mathf.Min(max.z, a.max.z));
+        }
+
+        MinCell = WorldToCell(min);
+        MaxCell = WorldToCell(new Vector3(max.x - 0.001f, g.center.y, max.z - 0.001f));
+
+        if (MaxCell.x < MinCell.x || MaxCell.z < MinCell.z)
+            Debug.LogError("PeopleWorld: the Walk Area doesn't overlap the ground.", this);
+    }
+
+    // World-space rectangle of an object's mesh (works for a Plane even if its Mesh Renderer is switched off)
+    private static Bounds WorldBoundsOf(Transform t)
+    {
+        MeshFilter mf = t.GetComponent<MeshFilter>();
+        if (mf != null && mf.sharedMesh != null)
+        {
+            Bounds mb = mf.sharedMesh.bounds;
+            Bounds result = new Bounds(t.TransformPoint(mb.center), Vector3.zero);
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 sign = new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f);
+                result.Encapsulate(t.TransformPoint(mb.center + Vector3.Scale(mb.extents, sign)));
+            }
+            return result;
+        }
+
+        Vector3 s = t.lossyScale;     // no mesh: treat it as a box the size of its scale
+        return new Bounds(t.position, new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)));
     }
 
     // ---------- conversions (cells always have y = 0, like GridData expects) ----------
@@ -123,6 +161,17 @@ public class PeopleWorld : MonoBehaviour
                                        c => IsWalkable(c, personId),
                                        MinCell, MaxCell, settings.maxPathNodes);
     }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (grid == null || ground == null) return;
+        RecalculateBounds();
+        Vector3 a = grid.CellToWorld(new Vector3Int(MinCell.x, 0, MinCell.z));
+        Vector3 b = grid.CellToWorld(new Vector3Int(MaxCell.x + 1, 0, MaxCell.z + 1));
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireCube(new Vector3((a.x + b.x) * 0.5f, groundTopY + 0.05f, (a.z + b.z) * 0.5f),
+                            new Vector3(b.x - a.x, 0.1f, b.z - a.z));
+    }
 }
 
 // Small helpers built ONLY on GridData's existing public methods, so GridData.cs
@@ -154,3 +203,4 @@ public static class GridDataCellExtensions
         if (g.GetRepresnetationIndex(cell) == ownerId) g.RemoveObjectAt(cell);
     }
 }
+

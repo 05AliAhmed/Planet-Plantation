@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Meadow_1.unity
     guid: a2a6a00da0fb13048a69c66bf773cde4
   - enabled: 1
-    path: Assets/Scenes/Urban_2.unity
+    path: Assets/Scenes/Rural.unity
     guid: d670d2dde63fdc045a3c97ed5a9c5251
   - enabled: 1
     path: Assets/Scenes/Jungle_3.unity
