@@ -42,6 +42,9 @@ public class TapRaycast1 : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit))
         {
+            if (hit.collider.CompareTag("Meadow") || hit.collider.CompareTag("Urban") ||
+                hit.collider.CompareTag("Jungle") || hit.collider.CompareTag("Stoneage"))
+                    AudioManager.Play(Sfx.ButtonClick);
             if (hit.collider.CompareTag("Meadow")) TryLoad(2);
             if (hit.collider.CompareTag("Urban")) TryLoad(3);
             if (hit.collider.CompareTag("Jungle")) TryLoad(4);

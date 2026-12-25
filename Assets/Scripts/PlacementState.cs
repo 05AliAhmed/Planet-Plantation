@@ -58,6 +58,7 @@ public class PlacementState : IBuildingState
             dataBase.objsData[selectedObjectIndex].ID,
             index);
         previewSys.UpdatePosition(grid.CellToWorld(cellPos), false);
+        AudioManager.Play(Sfx.TreePlace);
     }
 
     private bool CheckPlacementValidity(Vector3Int cellPos, int selectedObjectIndex)

@@ -361,6 +361,7 @@ public class TutorialUI : MonoBehaviour
         Image img = NewImage(name, parent, color, true);
         Button b = img.gameObject.AddComponent<Button>();
         b.targetGraphic = img;
+        ButtonSfx.Ensure(b);
 
         labelText = NewText("Label", img.transform, label, TextAlignmentOptions.Center, Color.white);
         RectTransform lrt = labelText.rectTransform;

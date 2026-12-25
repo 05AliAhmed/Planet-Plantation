@@ -43,10 +43,11 @@ public class RemovingState : IBuildingState
             if(gameObjectIndex == -1) return;
             selectedData.RemoveObjectAt(cellPos); // removes index from list grid in short, i guess    
             objectPlacer.RemoveObjectAt(gameObjectIndex); // removes the obj itself
-
+            AudioManager.Play(Sfx.TreeRemove);
         }
         Vector3 cellPosition = grid.CellToWorld(cellPos);
-        previewSys.UpdatePosition(cellPosition,CheckIfSelectionIsValid(cellPos)); 
+        previewSys.UpdatePosition(cellPosition,CheckIfSelectionIsValid(cellPos));
+        
     }
 
     //public void RemoveObjs(Vector3Int cellPos) // remove this function later
